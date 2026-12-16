@@ -1,29 +1,29 @@
-# Predicting _P._ _aeruginosa_ Resistance with Minimal Gene Signatures
-This repository contains the full analysis and codebase for the study: "Minimal Gene Signatures Enable High-Accuracy Prediction of Antibiotic Resistance in Pseudomonas aeruginosa".
-We developed a Genetic Algorithm (GA) combined with AutoML models to identify minimal sets of ~35–40 genes capable of accurately predicting antibiotic resistance across four antibiotics (meropenem, ciprofloxacin, tobramycin, and ceftazidime) using transcriptomic profiles.
-Achieved test accuracies range from 96–99%, meeting clinical diagnostic standards.
+# bactoGNN
 
-The repository includes:
+An AI/ML-driven research project focused on predicting antibiotic resistance mechanisms in bacterial pathogens using genomic/transcriptomic data, machine learning, and computational biology.
 
-Feature selection code (genetic_algorithm.py)
+## Repository Contents
 
-Machine learning training and evaluation notebooks (AutoML_clf_run.ipynb)
+- `genetic_algorithm.py` — Genetic Algorithm (GA) feature selection pipeline to identify minimal gene signatures across antibiotics (`CAZ`, `TOB`, `CIP`, `MNM`, `Colistin`).
+- `AutoML_clf_run.ipynb` — AutoML model training and evaluation notebook.
+- `Autosklearn_Installation_guide.ipynb` — Setup instructions for installing Auto-sklearn and dependencies.
+- `GA_env.yml` — Conda environment specification (`PA_feats_GA`, Python 3.9) for running the Genetic Algorithm pipeline.
+- `pseudomonas_expression-m.csv.zip` — Compressed *Pseudomonas aeruginosa* gene expression matrix.
+- `pseudomonas_MIC.xlsx` — Phenotypic antibiotic resistance / MIC labels.
 
-AutoML setup instructions (Autosklearn_Installation_guide.ipynb)
+## Getting Started
 
-Data references (expression matrix and phenotypic classifications)
+1. **Set up the environment:**
+   Use `GA_env.yml` to create the Conda environment (Python 3.9), and refer to `Autosklearn_Installation_guide.ipynb` for Auto-sklearn setup.
 
-Conda environment file (GA_env.yml) for Genetic algorithm runs.
+2. **Prepare the data:**
+   Unzip `pseudomonas_expression-m.csv.zip` and convert it to `pseudomonas_expression-m.xlsx` (sheet `Sheet1`) before running `genetic_algorithm.py`.
 
-**How to Run:**
+3. **Run feature selection & model training:**
+   - Run `genetic_algorithm.py` for GA-based gene signature selection.
+   - Run `AutoML_clf_run.ipynb` to train and evaluate classifiers.
 
+## Requirements
 
-Use GA_env.yml and Autosklearn_Installation_guide.ipynb to create environment and install packages for the runs. 
-The genetic_algorithm.py can be executed to perform feature selection.
-
-Train machine learning models by running AutoML_clf_run.ipynb.
-
-Before running the code unzip the "pseudomonas_expression-m.csv.zip" file and then convert it to excel format.
-
-Requirements
-Python 3.9
+- Python 3.9
+- Conda (see `GA_env.yml`)
